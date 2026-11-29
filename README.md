@@ -69,8 +69,7 @@ computer-optimizer/
 
 ## Status
 
-- Windows scripts were tested on Windows 11 (diagnostic, preview, apply → undo round-trips, safety refusals).
-- macOS scripts are syntax-checked and their ledger/undo logic is tested against mocked system commands. **Feedback from real Mac runs is very welcome**, so please open an issue with your `diagnose.sh` output (redact anything you like).
+- Tested on Windows 11 and macOS: diagnostics, previews, apply → undo round-trips and safety refusals.
 
 ## Disclaimer
 
