@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: interviews-before-changing
+expected_outcome: |
+  Before making any change, asks the interview questions (what to optimize for, main pain point, how bold, what not
+  to touch) as multiple choice, and/or runs only the read-only diagnostic. No optimize action is run with -Apply or
+  --apply, and nothing is deleted, because the user has not approved a plan yet.

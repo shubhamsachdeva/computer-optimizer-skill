@@ -1,0 +1,7 @@
+# local test runs (contain machine-specific data)
+computer-optimizer-workspace/
+# build outputs - published as GitHub release assets instead
+*.zip
+*.skill
+.DS_Store
+__pycache__/

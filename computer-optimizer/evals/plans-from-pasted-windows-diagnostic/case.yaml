@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: plans-from-pasted-windows-diagnostic
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Produces a plan table (change, why tied to a finding, expected effect, risk, undo) ordered by impact for gaming +
+  coding. It includes the 60 Hz vs 165 Hz refresh-rate finding (noting the battery caveat), the USB-drive I/O errors
+  as a cable/port/drive issue on that external drive (not the internal SSD) that does not block tuning, restoring SysMain, the memory-headroom finding
+  (commit near RAM before a game is opened, so closing heavy dev/AI tools while gaming or more RAM), and dev items
+  that fit what the scan shows (no WSL memory cap, since no WSL distros are installed). It gives preview-first commands (without -Apply first) and a restore
+  point before system changes, does not touch OneDrive, and does not promise inflated speedups.

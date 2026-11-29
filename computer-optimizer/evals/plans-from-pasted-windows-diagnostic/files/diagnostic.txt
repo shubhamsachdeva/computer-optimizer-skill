@@ -1,0 +1,32 @@
+=== COMPUTER OPTIMIZER - WINDOWS DIAGNOSTIC (read-only) ===
+!!! SCANNED ON BATTERY: power limits, refresh rate and GPU results are provisional. Plug in and re-run for performance conclusions. !!!
+Microsoft Windows 11 Home Single Language 26H2 build 26300.9974 | admin: False | uptime 0.3 d
+Device: LENOVO 82JQ (laptop) | BIOS GKCN65WW (2024-01-16) | vendor tools: Lenovo Vantage
+CPU: AMD Ryzen 7 5800H with Radeon Graphics | 8C/16T | load 3%
+RAM: 15.86 GB total, 5.02 GB free (68% used) | commit 13.97/31.86 GB | compressed n/a (admin) MB | hard faults/s 0.3
+RAM modules: 8GB@3200/3200MHz [P0 CHANNEL A DIMM 0], 8GB@3200/3200MHz [P0 CHANNEL B DIMM 0] | slots: 2 | pagefile auto: False, max 32768 MB, allocated 16384 MB
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU | driver 32.0.16.1074 (2026-07-02) | VRAM 6 GB | 2560x1600 @ 60/165 Hz
+HAGS: on | Game Mode: on | Windowed-game optimizations: off
+Volume C: NTFS: 662.61/951.65 GB free (70%)
+Volume D: NTFS: 223.46/223.55 GB free (100%)
+Disk 1: Cablet USB 3.0 | Unspecified USB | 223.57 GB | volumes D: (0.1 GB used) | health Healthy | wear % | temp C
+Disk 0: SKHynix_HFS001TDE9X084N | SSD NVMe | 953.87 GB | volumes C: (289.03 GB used) | health Healthy | wear % | temp C
+TRIM: enabled | hiberfil 0 GB | Storage Sense: on
+Startup apps enabled: 1 -> GoogleChromeAutoLaunch
+Power: plan 'Legion Performance Mode' | power mode (AC) Best performance | Fast Startup off
+Battery: 41% | on AC False | health %
+Security: VBS running True | Memory Integrity on | Defender RT True (sig age 0 d) | other AV: 
+Stability 30d: unexpected shutdowns 0, WHEA 0, disk errors 115, GPU resets 0, app crashes 3, firmware CPU throttling 0
+Harmful old tweaks found: SysMain disabled
+Dev: WSL distros: none (VM running False) | .wslconfig none | Dev Drives  | Docker False | Ollama False
+
+--- FINDINGS (most important first) ---
+[MEDIUM] (memory) Committed memory is already 88% of RAM before any heavy app. Starting a game, VM or big build will page to disk - that is the usual cause of 'laggy with many apps open'. Re-run this scan while the lag is happening to confirm.  -> startup-review
+[LOW] (storage) 115 I/O errors (retries/paging errors) on disk 1 'Cablet USB 3.0' (USB) (volumes D:, 0.1 GB used) in 30 days. It is an external/USB drive with almost nothing on it: likely a flaky cable, port, enclosure or flash drive. Try another port/cable; do not trust it for backups. Does not block other tuning.  -> guide:backup-now
+[LOW] (harmful-tweak) SysMain (Superfetch) is disabled. Benchmarks show no gain from that on SSDs, and it hurts on HDDs. Restore unless it was disabled to fix a measured problem.  -> restore-service:SysMain
+[LOW] (firmware) BIOS/UEFI is from 2024-01. Check the LENOVO support page for model 82JQ for firmware and chipset updates (stability, power and sometimes performance fixes).  -> research:bios
+[LOW] (display) NVIDIA GeForce RTX 3060 Laptop GPU is driving the display at 60 Hz but reports up to 165 Hz. If the monitor supports it, set the higher rate in Settings > Display > Advanced display (free smoothness). (Running on battery now: some laptops and "dynamic refresh rate" drop to 60 Hz on battery on purpose - check again when plugged in.)  -> guide:refresh-rate
+
+Skipped: SSD wear/temperature (needs admin); folder sizes (-Quick); boot timing (Diagnostics-Performance log needs admin); battery wear (needs admin, or run: powercfg /batteryreport); bcdedit timer tweaks (needs admin); restore point list (needs admin)  (re-run as Administrator for these)
+
+Full JSON: C:/Users/<user>/AppData/Local/ComputerOptimizer/diagnose.json  | scan took 11.1s
